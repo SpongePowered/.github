@@ -29,16 +29,16 @@ jobs:
     steps:
     - name: setup
       id: setup
-      uses: SpongePowered/.github/.github/actions/setup-java-env@8b5705969e169800a02b976a3d3f29745ee2fd3a # master
+      uses: SpongePowered/.github/.github/actions/setup-java-env@b697b7f08d82492dff8e1688f75a00506473086f # master
       with:
         runtime_version: ${{ inputs.runtime_version }}
         publishing_branch_regex: ${{ inputs.publishing_branch_regex }}
 
     - name: Initialize CodeQL
-      uses: github/codeql-action/init@b96794f015dfd88f77b49b1c93e0fa7110f94c63 # v4
+      uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4
       with:
         languages: java
     - name: Build with Gradle
       run: ./gradlew ${{ inputs.extra_gradle_params }} assemble
     - name: Perform CodeQL Analysis
-      uses: github/codeql-action/analyze@b96794f015dfd88f77b49b1c93e0fa7110f94c63 # v4
+      uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4

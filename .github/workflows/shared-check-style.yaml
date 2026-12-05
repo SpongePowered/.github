@@ -33,7 +33,7 @@ jobs:
     steps:
       - name: setup
         id: setup
-        uses: SpongePowered/.github/.github/actions/setup-java-env@8b5705969e169800a02b976a3d3f29745ee2fd3a # master
+        uses: SpongePowered/.github/.github/actions/setup-java-env@b697b7f08d82492dff8e1688f75a00506473086f # master
         with:
           runtime_version: ${{ inputs.runtime_version }}
           publishing_branch_regex: ${{ inputs.publishing_branch_regex }}
