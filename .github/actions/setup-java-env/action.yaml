@@ -12,6 +12,12 @@ inputs:
     description: "Warning mode to set on Gradle executions"
     required: false
     default: "all"
+  gradle_home_cache_excludes:
+    description: >-
+      Paths within Gradle User Home to leave out of the Actions cache, one per line, such as files a build restores
+      some other way. Empty caches everything setup-gradle caches by default
+    required: false
+    default: ""
 outputs:
   publishing_branch:
     description: "The branch name, if it is a publishing branch, or an empty string if not"
@@ -50,3 +56,4 @@ runs:
       uses: "gradle/actions/setup-gradle@9c971963bec38e04b3d30dcc455b5382be2fdbfb" # v6.3.0
       with:
         cache-read-only: "${{ steps.branch-name.outputs.match == '' || github.event_name == 'pull_request' }}"
+        gradle-home-cache-excludes: "${{ inputs.gradle_home_cache_excludes }}"
