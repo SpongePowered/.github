@@ -98,7 +98,7 @@ jobs:
     steps:
       - name: setup
         id: setup
-        uses: SpongePowered/.github/.github/actions/setup-java-env@8b5705969e169800a02b976a3d3f29745ee2fd3a # master
+        uses: SpongePowered/.github/.github/actions/setup-java-env@b697b7f08d82492dff8e1688f75a00506473086f # master
         with:
           runtime_version: ${{ inputs.runtime_version }}
           publishing_branch_regex: ${{ inputs.publishing_branch_regex }}
@@ -108,7 +108,7 @@ jobs:
         run: ./gradlew ${{ inputs.extra_gradle_params }} build
       - name: Archive test results
         if: "${{ always() }}"
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: "${{ runner.os }}-test-results"
           path: |
